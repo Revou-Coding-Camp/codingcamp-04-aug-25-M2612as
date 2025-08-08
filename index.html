@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marisa RevoU ToDo List</title>
+  <script defer src="/js/script.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <div id="toast" class="toast"></div>
+
+
+  <div class="container">
+    <button id="toggle-theme" class="theme-toggle">🌙</button>
+    <h1 class="page-title">ToDo List</h1>
+    
+    <!-- Form -->
+    <form id="todo-form">
+      <input type="text" id="title" placeholder="What to do?">
+      <input type="text" id="category" placeholder="Category">
+      <input type="date" id="due-date">
+
+      <div class="action-wrapper">
+        <button type="submit">Add Task</button>
+        <div class="search-filter-wrapper">
+          <select id="filter-status">
+            <option value="all">Filter</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+          <input type="text" id="search-category" placeholder="Search">
+        </div>
+      </div>
+    </form>
+    
+    <!-- List -->
+    <div class="table-wrapper">
+      <table id="todo-list" class="todo-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>  
+    </div>
+  </div>
+  
+  <h5 class="footer-text">© 2025 Marisa Rofiatul Ilmi</h5>
+  <ul id="todoList"></ul>
+    <script src="script.js"></script>
+</body>
+</html>

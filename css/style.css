@@ -1,0 +1,330 @@
+body {
+  background-color: #cec8f0; 
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.separator {
+  border: none;
+  border-top: 2px solid #444;
+  margin: 30px auto;
+  width: 80%;
+}
+
+body,
+.container,
+form input,
+form button,
+.todo-item {
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* Perbaikan .container */
+.container {
+  max-width: 800px; /* Lebih lebar, rapi */
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px 30px; /* jarak kanan kiri */
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Judul */
+h1{
+  text-align: center;
+  color: #000000;
+}
+
+h5{
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Form utama */
+#todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Input dan select utama */
+#todo-form input,
+#todo-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Area tombol dan search+filter */
+.action-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Tombol Add Task kecil di kanan */
+#todo-form button {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  width: auto;
+}
+
+#todo-form button:hover {
+  background-color: darkblue;
+}
+
+/* Wrapper untuk filter dan search */
+.search-filter-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Filter di kiri */
+#filter-status {
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100px;
+}
+
+/* Search di kanan */
+#search-category {
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  width: 300px;
+}
+
+
+
+/* Table full width */
+.todo-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+/* Kolom Category */
+.todo-table td:nth-child(2) {
+  font-style: italic;
+  color: #888;
+}
+
+/* Semua sel tabel */
+.todo-table th,
+.todo-table td {
+  border: 1px solid #00000a;
+  padding: 10px;
+  text-align: left;
+}
+
+/* Header tabel */
+.todo-table th {
+  background-color: #0c05d5;
+  color: rgb(255, 255, 255);
+}
+
+body.dark .todo-table th {
+  background-color: #28699f;
+}
+
+/* Kolom Actions */
+.todo-table th:last-child,
+.todo-table td.todo-buttons {
+  width: 90px;            /* kunci lebar */
+  padding: 20px;
+  text-align: center;      /* sejajarkan isi */
+  vertical-align: middle;  /* sejajarkan vertikal */
+}
+
+/* Isi tombol di kolom Actions */
+.todo-table td.todo-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  height: 100%; /* pastikan isi mengikuti tinggi sel */
+}
+
+/* Tombol seragam */
+.todo-buttons button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+.todo-buttons .done {
+  background-color: #38c172;
+}
+
+.todo-buttons .delete {
+  background-color: #e3342f;
+}
+
+
+
+/* Notifikasi dari atas */
+#toast {
+    position: fixed;
+    top: -60px; /* awalnya di luar layar */
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    font-weight: bold;
+    transition: top 0.4s ease-in-out;
+    z-index: 9999;
+    min-width: 250px;
+    text-align: center;
+}
+
+#toast.show {
+    top: 20px; /* posisi saat muncul */
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* Dark Mode Styles */
+body.dark {
+  background-color: #07071f;
+  color: #f0f0f0;
+}
+
+body.dark .container {
+  background: #2c2c3a;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+body.dark h1 {
+  color: #e7e2e2;
+}
+
+h5 {
+  color: #646060;
+}
+
+body.dark form input,
+body.dark select {
+  background-color: #424250;
+  border: 1px solid #e6aed8;
+  color: #8d8686;
+}
+
+body.dark form button {
+  background-color: #3445dc;
+  color: #fff;
+}
+
+body.dark form button:hover {
+  background-color: #0b1468;
+}
+
+body.dark .todo-item {
+  background-color: #38384d;
+  border-color: #4f4f6e;
+}
+
+body.dark .todo-item p {
+  color: #ccc;
+}
+
+body.dark .todo-buttons .done {
+  background-color: #1f5517;
+}
+
+body.dark .todo-buttons .delete {
+  background-color: #912a33;
+}
+
+/* Dark Mode Toggle Button */
+#toggle-theme {
+  background-color: #666;
+  color: rgb(255, 255, 255);
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  float: right;
+  margin-bottom: 20px;
+}
+
+body.dark #toggle-theme {
+  background-color: #ccc;
+  color: #222;
+}
+
+/* Responsive Design Mobile */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+    margin: 20px auto;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  form input,
+  form select,
+  form button {
+    width: 100%;
+  }
+
+  #toggle-theme {
+    float: none;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .todo-table {
+    font-size: 14px;
+  }
+
+  .todo-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-table th,
+  .todo-table td {
+    padding: 6px;
+  }
+
+  .todo-buttons button {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+}
